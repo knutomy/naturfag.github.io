@@ -30,16 +30,16 @@ const $=id=>document.getElementById(id),box=$("box"),ov=$("ov");
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const slug=(new URLSearchParams(location.search).get("g")||"").toLowerCase();
-const BR=[{n:"Skogen",bg:"#2f6b3a",rk:"#6f7b6a"},{n:"Havet",bg:"#1d5f8a",rk:"#c9a77a"},{n:"Fjellet",bg:"#6b6f7a",rk:"#3d4047"},{n:"Ørkenen",bg:"#b58a4a",rk:"#7a5a30"}];
+const BR=[{n:"Skogen",bg:"#2f6b3a",rk:"#6f7b6a",e:"🐺"},{n:"Havet",bg:"#1d5f8a",rk:"#c9a77a",e:"🦈"},{n:"Fjellet",bg:"#6b6f7a",rk:"#3d4047",e:"🐻"},{n:"Ørkenen",bg:"#b58a4a",rk:"#7a5a30",e:"🦂"}];
 const CHARS=["🦊","🐸","🤖","🐧","🦉"];let ch=CHARS[0];
-const G={qs:[],pool:[],brett:1,level:1,done:0,coins:0,paused:true,title:""};
+const G={qs:[],pool:[],brett:1,level:1,done:0,coins:0,lives:3,inv:0,paused:true,title:""};let E=[];
 const KEY="nfe:"+slug;
 function rec(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
 function saveRec(){try{const r=rec();if(!r.coins||G.coins>r.coins)localStorage.setItem(KEY,JSON.stringify({brett:G.brett,level:G.level,coins:G.coins}));}catch(e){}}
 if(!/^[a-z0-9-]+$/.test(slug)){box.innerHTML='<p>Fant ikke spillet. <a href="index.html">Til oversikten</a></p>';}
 else fetch("spill-"+slug+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   G.qs=d.questions||[];G.title=d.title||"";document.title=G.title+" – Naturfag-eventyret";
-  let h='<h2 style="margin-top:0">🔬 '+esc(G.title)+'</h2><p>Plukk diamanter og svar riktig på spørsmålene. Fem riktige svar fullfører et nivå, og hvert brett har tre nivåer. Styr med piltaster/WASD eller knappene.</p><div class="chars" id="chars"></div><p><button class="main" id="go">Start</button></p>';
+  let h='<h2 style="margin-top:0">🔬 '+esc(G.title)+'</h2><p>Plukk diamanter og svar riktig på spørsmålene. Fem riktige svar fullfører et nivå, og hvert brett har tre nivåer. Vokt deg for fienden: du har tre liv på hvert brett. Styr med piltaster/WASD eller knappene.</p><div class="chars" id="chars"></div><p><button class="main" id="go">Start</button></p>';
   box.innerHTML=h;
   CHARS.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>{ch=c;[...$("chars").children].forEach(x=>x.classList.toggle("sel",x===b));};if(c===ch)b.classList.add("sel");$("chars").appendChild(b);});
   $("go").onclick=()=>{ov.style.display="none";newLevel();};
@@ -49,24 +49,34 @@ const cv=$("cv"),c=cv.getContext("2d"),W=640,H=400;let P,rocks,gems,keys={},dir=
 const hit=(x,y,r)=>rocks.some(k=>x+r>k.x&&x-r<k.x+k.w&&y+r>k.y&&y-r<k.y+k.h);
 function theme(){return BR[(G.brett-1)%BR.length];}
 function newLevel(){
-  cv.style.background=theme().bg;G.done=0;P={x:40,y:H/2,r:14};rocks=[];
+  cv.style.background=theme().bg;G.done=0;G.inv=0;P={x:40,y:H/2,r:14};rocks=[];
   for(let i=0;i<5+G.level;i++){const w=34+Math.random()*40,h=34+Math.random()*40;rocks.push({x:90+Math.random()*(W-170),y:10+Math.random()*(H-60),w,h});}
-  gems=[];spawn(5);hud();G.paused=false;
+  gems=[];spawn(5);mkEnemies();hud();G.paused=false;
 }
+function mkEnemies(){E=[];const n=Math.min(G.brett,3);for(let i=0;i<n;i++){let x,y,t=0;do{x=W-50-Math.random()*150;y=30+Math.random()*(H-60);}while(hit(x,y,16)&&t++<200);E.push({x,y,vx:0,vy:0,t:0});}}
+function moveEnemies(){const sp=1.2+0.15*Math.min(G.brett,4);
+  for(const e of E){const d=Math.hypot(P.x-e.x,P.y-e.y);
+    if(d<190){e.vx=(P.x-e.x)/d*sp;e.vy=(P.y-e.y)/d*sp;}else if(--e.t<=0){const a=Math.random()*6.28;e.vx=Math.cos(a)*sp*.7;e.vy=Math.sin(a)*sp*.7;e.t=60+Math.random()*60;}
+    const nx=e.x+e.vx,ny=e.y+e.vy;if(!hit(nx,e.y,14)&&nx>14&&nx<W-14)e.x=nx;else e.t=0;if(!hit(e.x,ny,14)&&ny>14&&ny<H-14)e.y=ny;else e.t=0;
+    if(!G.inv&&d<P.r+12){hurt();return;}}}
+function hurt(){G.lives--;hud();if(G.lives<=0)return gameOver();G.inv=100;P.x=40;P.y=H/2;mkEnemies();}
+function gameOver(){G.paused=true;keys={};dir={};box.innerHTML='<h2 style="margin-top:0">💥 Ingen liv igjen</h2><p>Du må prøve brett '+G.brett+' på nytt fra nivå 1. Du beholder myntene dine.</p><button class="main" id="rs">Prøv brettet på nytt</button> <a href="index.html" style="margin-left:10px">Til oversikten</a>';ov.style.display="flex";$("rs").onclick=()=>{ov.style.display="none";G.level=1;G.lives=3;newLevel();};}
 function spawn(n){let t=0;while(n>0&&t++<500){const x=80+Math.random()*(W-110),y=24+Math.random()*(H-48);
   if(hit(x,y,18)||Math.hypot(x-P.x,y-P.y)<90||gems.some(g=>Math.hypot(g.x-x,g.y-y)<60))continue;gems.push({x,y,t:Math.random()*6});n--;}}
-function hud(){$("h1").textContent="Brett "+G.brett+": "+theme().n;$("h2").textContent="Nivå "+G.level+"/3 · 💎 "+G.done+"/5";$("h3").textContent="🪙 "+G.coins;}
+function hud(){$("h1").textContent="Brett "+G.brett+": "+theme().n;$("h2").textContent="Nivå "+G.level+"/3 · 💎 "+G.done+"/5";$("h3").textContent="🪙 "+G.coins+" · "+"❤️".repeat(Math.max(G.lives,0))+"🖤".repeat(3-Math.max(G.lives,0));}
 function loop(){
   if(!G.paused){
+    if(G.inv>0)G.inv--;
     let dx=(keys.ArrowRight||keys.d||dir.right?1:0)-(keys.ArrowLeft||keys.a||dir.left?1:0),dy=(keys.ArrowDown||keys.s||dir.down?1:0)-(keys.ArrowUp||keys.w||dir.up?1:0);
     if(dx||dy){const l=Math.hypot(dx,dy);dx=dx/l*3.2;dy=dy/l*3.2;
       if(!hit(P.x+dx,P.y,P.r)&&P.x+dx>P.r&&P.x+dx<W-P.r)P.x+=dx;if(!hit(P.x,P.y+dy,P.r)&&P.y+dy>P.r&&P.y+dy<H-P.r)P.y+=dy;}
     for(const g of gems)if(Math.hypot(g.x-P.x,g.y-P.y)<P.r+14){gems.splice(gems.indexOf(g),1);ask();break;}
+    if(!G.paused)moveEnemies();
   }
   if(P){c.clearRect(0,0,W,H);c.fillStyle="rgba(255,255,255,.06)";for(let i=0;i<40;i++)c.fillRect((i*97)%W,(i*53)%H,6,3);
     rocks.forEach(k=>{c.fillStyle=theme().rk;c.beginPath();c.roundRect(k.x,k.y,k.w,k.h,10);c.fill();});
     c.textAlign="center";c.textBaseline="middle";c.font="26px serif";const n=performance.now()/400;
-    gems.forEach(g=>c.fillText("💎",g.x,g.y+Math.sin(n+g.t)*3));c.font="32px serif";c.fillText(ch,P.x,P.y);}
+    gems.forEach(g=>c.fillText("💎",g.x,g.y+Math.sin(n+g.t)*3));c.font="32px serif";E.forEach(e=>c.fillText(theme().e,e.x,e.y));if(!(G.inv>0&&Math.floor(G.inv/6)%2))c.fillText(ch,P.x,P.y);}
   requestAnimationFrame(loop);
 }
 loop();
@@ -95,6 +105,6 @@ function pick(i){
 function levelDone(){
   const last=G.level>=3;G.coins+=last?50:20;hud();saveRec();
   box.innerHTML='<h2 style="margin-top:0">'+(last?"🏆 Brett "+G.brett+" fullført!":"⭐ Nivå "+G.level+" klart!")+'</h2><p>'+(last?"Du klarte alle tre nivåene og får 50 bonusmynter. Neste brett: "+BR[G.brett%BR.length].n+".":"Fem riktige svar. Du får 20 bonusmynter.")+'</p><p>Totalt: 🪙 '+G.coins+'</p><button class="main" id="go2">'+(last?"Til neste brett":"Til neste nivå")+'</button> <a href="index.html" style="margin-left:10px">Til oversikten</a>';
-  $("go2").onclick=()=>{ov.style.display="none";if(last){G.brett++;G.level=1;}else G.level++;newLevel();};
+  $("go2").onclick=()=>{ov.style.display="none";if(last){G.brett++;G.level=1;G.lives=3;}else G.level++;newLevel();};
 }
 </script></body></html>
