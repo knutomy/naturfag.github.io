@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><title>Naturfag-eventyret</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6f8;--fg:#1c2530;--card:#fff;--line:#d5dbe2;--acc:#2f7de1;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#141a21;--fg:#e8edf2;--card:#1e2630;--line:#34404d;--acc:#5aa0f5}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:14px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+a.card:hover{border-color:var(--acc)}a.card b{font-size:18px}.small{font-size:13px;opacity:.75}
+</style></head><body><main>
+<h1>🔬 Naturfag-eventyret</h1><p>Velg en tekst og spill deg gjennom brettene. Du kan spille så ofte du vil.</p>
+<div id="list">Laster …</div></main>
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+fetch("games.json").then(r=>r.json()).then(gs=>{
+  const l=document.getElementById("list");l.innerHTML=gs.length?"":"Ingen spill er lagt til ennå.";
+  gs.forEach(g=>{let r={};try{r=JSON.parse(localStorage.getItem("nfe:"+g.id))||{}}catch(e){}
+    const a=document.createElement("a");a.className="card";a.href="spill.html?g="+encodeURIComponent(g.id);
+    a.innerHTML='<b>'+esc(g.title)+'</b><div class="small">'+esc(g.grade||"")+(g.n?" · "+g.n+" spørsmål":"")+'</div><div class="small">'+(r.coins?"Rekord: brett "+r.brett+" · 🪙 "+r.coins:"Ikke spilt ennå")+'</div>';
+    l.appendChild(a);});
+}).catch(()=>{document.getElementById("list").textContent="Kunne ikke laste oversikten. Siden må ligge på et nettsted (ikke åpnes direkte fra en mappe).";});
+</script></body></html>

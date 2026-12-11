@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><title>Naturfag-eventyret</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6f8;--fg:#1c2530;--card:#fff;--line:#d5dbe2;--acc:#2f7de1;--ok:#2e9e5b;--bad:#d64545;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#141a21;--fg:#e8edf2;--card:#1e2630;--line:#34404d;--acc:#5aa0f5}}
+html,body{margin:0}body{background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:12px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:9px 14px}
+button.main{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+#hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:700;margin-bottom:6px}
+canvas{width:100%;display:block;border-radius:12px;border:2px solid var(--line);touch-action:none}
+#pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,52px);gap:6px;justify-content:center;margin-top:10px;user-select:none;-webkit-user-select:none}
+#pad button{font-size:22px;padding:0;touch-action:none}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px;z-index:5}
+#box{background:var(--card);border-radius:16px;max-width:520px;width:100%;padding:18px;max-height:90vh;overflow:auto}
+.opt{display:block;width:100%;text-align:left;margin:7px 0}.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.chars button{font-size:26px;padding:4px 10px;margin-right:4px}.chars button.sel{outline:3px solid var(--acc)}
+.small{font-size:13px;opacity:.75}a{color:var(--acc)}
+</style></head><body>
+<main>
+<div id="hud"><span id="h1"></span><span id="h2"></span><span id="h3"></span></div>
+<canvas id="cv" width="640" height="400"></canvas>
+<div id="pad"><span></span><button data-d="up" aria-label="Opp">▲</button><span></span><button data-d="left" aria-label="Venstre">◀</button><button data-d="down" aria-label="Ned">▼</button><button data-d="right" aria-label="Høyre">▶</button></div>
+<p class="small"><a href="index.html">← Til oversikten</a></p>
+</main>
+<div id="ov"><div id="box">Laster …</div></div>
+<script>
+const $=id=>document.getElementById(id),box=$("box"),ov=$("ov");
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const slug=(new URLSearchParams(location.search).get("g")||"").toLowerCase();
+const BR=[{n:"Skogen",bg:"#2f6b3a",rk:"#6f7b6a"},{n:"Havet",bg:"#1d5f8a",rk:"#c9a77a"},{n:"Fjellet",bg:"#6b6f7a",rk:"#3d4047"},{n:"Ørkenen",bg:"#b58a4a",rk:"#7a5a30"}];
+const CHARS=["🦊","🐸","🤖","🐧","🦉"];let ch=CHARS[0];
+const G={qs:[],pool:[],brett:1,level:1,done:0,coins:0,paused:true,title:""};
+const KEY="nfe:"+slug;
+function rec(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function saveRec(){try{const r=rec();if(!r.coins||G.coins>r.coins)localStorage.setItem(KEY,JSON.stringify({brett:G.brett,level:G.level,coins:G.coins}));}catch(e){}}
+if(!/^[a-z0-9-]+$/.test(slug)){box.innerHTML='<p>Fant ikke spillet. <a href="index.html">Til oversikten</a></p>';}
+else fetch("spill-"+slug+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  G.qs=d.questions||[];G.title=d.title||"";document.title=G.title+" – Naturfag-eventyret";
+  let h='<h2 style="margin-top:0">🔬 '+esc(G.title)+'</h2><p>Plukk diamanter og svar riktig på spørsmålene. Fem riktige svar fullfører et nivå, og hvert brett har tre nivåer. Styr med piltaster/WASD eller knappene.</p><div class="chars" id="chars"></div><p><button class="main" id="go">Start</button></p>';
+  box.innerHTML=h;
+  CHARS.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>{ch=c;[...$("chars").children].forEach(x=>x.classList.toggle("sel",x===b));};if(c===ch)b.classList.add("sel");$("chars").appendChild(b);});
+  $("go").onclick=()=>{ov.style.display="none";newLevel();};
+}).catch(()=>{box.innerHTML='<p>Klarte ikke å laste spillet. <a href="index.html">Til oversikten</a></p>';});
+
+const cv=$("cv"),c=cv.getContext("2d"),W=640,H=400;let P,rocks,gems,keys={},dir={};
+const hit=(x,y,r)=>rocks.some(k=>x+r>k.x&&x-r<k.x+k.w&&y+r>k.y&&y-r<k.y+k.h);
+function theme(){return BR[(G.brett-1)%BR.length];}
+function newLevel(){
+  cv.style.background=theme().bg;G.done=0;P={x:40,y:H/2,r:14};rocks=[];
+  for(let i=0;i<5+G.level;i++){const w=34+Math.random()*40,h=34+Math.random()*40;rocks.push({x:90+Math.random()*(W-170),y:10+Math.random()*(H-60),w,h});}
+  gems=[];spawn(5);hud();G.paused=false;
+}
+function spawn(n){let t=0;while(n>0&&t++<500){const x=80+Math.random()*(W-110),y=24+Math.random()*(H-48);
+  if(hit(x,y,18)||Math.hypot(x-P.x,y-P.y)<90||gems.some(g=>Math.hypot(g.x-x,g.y-y)<60))continue;gems.push({x,y,t:Math.random()*6});n--;}}
+function hud(){$("h1").textContent="Brett "+G.brett+": "+theme().n;$("h2").textContent="Nivå "+G.level+"/3 · 💎 "+G.done+"/5";$("h3").textContent="🪙 "+G.coins;}
+function loop(){
+  if(!G.paused){
+    let dx=(keys.ArrowRight||keys.d||dir.right?1:0)-(keys.ArrowLeft||keys.a||dir.left?1:0),dy=(keys.ArrowDown||keys.s||dir.down?1:0)-(keys.ArrowUp||keys.w||dir.up?1:0);
+    if(dx||dy){const l=Math.hypot(dx,dy);dx=dx/l*3.2;dy=dy/l*3.2;
+      if(!hit(P.x+dx,P.y,P.r)&&P.x+dx>P.r&&P.x+dx<W-P.r)P.x+=dx;if(!hit(P.x,P.y+dy,P.r)&&P.y+dy>P.r&&P.y+dy<H-P.r)P.y+=dy;}
+    for(const g of gems)if(Math.hypot(g.x-P.x,g.y-P.y)<P.r+14){gems.splice(gems.indexOf(g),1);ask();break;}
+  }
+  if(P){c.clearRect(0,0,W,H);c.fillStyle="rgba(255,255,255,.06)";for(let i=0;i<40;i++)c.fillRect((i*97)%W,(i*53)%H,6,3);
+    rocks.forEach(k=>{c.fillStyle=theme().rk;c.beginPath();c.roundRect(k.x,k.y,k.w,k.h,10);c.fill();});
+    c.textAlign="center";c.textBaseline="middle";c.font="26px serif";const n=performance.now()/400;
+    gems.forEach(g=>c.fillText("💎",g.x,g.y+Math.sin(n+g.t)*3));c.font="32px serif";c.fillText(ch,P.x,P.y);}
+  requestAnimationFrame(loop);
+}
+loop();
+addEventListener("keydown",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;
+  if(k.startsWith("Arrow")&&!G.paused)e.preventDefault();keys[k]=true;if(G.q&&/^[1-4]$/.test(k))pick(+k-1);});
+addEventListener("keyup",e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=false;});
+addEventListener("blur",()=>{keys={};dir={};});
+document.querySelectorAll("#pad button").forEach(b=>{const d=b.dataset.d;
+  b.addEventListener("pointerdown",e=>{e.preventDefault();dir[d]=true;});
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>{dir[d]=false;}));});
+
+function nextQ(){if(!G.pool.length)G.pool=shuffle(G.qs);return G.pool.shift();}
+function ask(){
+  G.paused=true;keys={};dir={};const q=nextQ(),order=shuffle([0,1,2,3]);G.q={q,order,answered:false};
+  let h='<div class="small">Spørsmål '+(G.done+1)+' av 5 · nivå '+G.level+'</div><h2 style="margin:6px 0 10px;font-size:19px">'+esc(q.q)+'</h2>';
+  order.forEach((oi,i)=>h+='<button class="opt" data-i="'+i+'">'+(i+1)+'. '+esc(q.o[oi])+'</button>');
+  box.innerHTML=h+'<div id="fb"></div>';ov.style.display="flex";
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+}
+function pick(i){
+  const s=G.q;if(!s||s.answered)return;s.answered=true;const ok=s.order[i]===s.q.a,bt=box.querySelectorAll(".opt");
+  bt.forEach((b,j)=>{b.disabled=true;if(s.order[j]===s.q.a)b.classList.add("ok");});if(!ok)bt[i].classList.add("bad");
+  $("fb").innerHTML='<p><b>'+(ok?"Riktig! +10 🪙":"Ikke helt. Diamanten legger seg et nytt sted, prøv igjen!")+'</b></p>'+(s.q.w?'<p class="small">'+esc(s.q.w)+'</p>':"")+'<button class="main" id="nx">Fortsett</button>';
+  $("nx").onclick=()=>{G.q=null;if(ok){G.done++;G.coins+=10;}else spawn(1);hud();if(G.done>=5)return levelDone();ov.style.display="none";G.paused=false;};$("nx").focus();
+}
+function levelDone(){
+  const last=G.level>=3;G.coins+=last?50:20;hud();saveRec();
+  box.innerHTML='<h2 style="margin-top:0">'+(last?"🏆 Brett "+G.brett+" fullført!":"⭐ Nivå "+G.level+" klart!")+'</h2><p>'+(last?"Du klarte alle tre nivåene og får 50 bonusmynter. Neste brett: "+BR[G.brett%BR.length].n+".":"Fem riktige svar. Du får 20 bonusmynter.")+'</p><p>Totalt: 🪙 '+G.coins+'</p><button class="main" id="go2">'+(last?"Til neste brett":"Til neste nivå")+'</button> <a href="index.html" style="margin-left:10px">Til oversikten</a>';
+  $("go2").onclick=()=>{ov.style.display="none";if(last){G.brett++;G.level=1;}else G.level++;newLevel();};
+}
+</script></body></html>

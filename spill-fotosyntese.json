@@ -1,0 +1,61 @@
+{
+ "title": "Fotosyntese (eksempel)",
+ "grade": "5.–7. trinn",
+ "questions": [
+  {
+   "q": "Hva kalles de små grønne kornene i bladene der fotosyntesen skjer?",
+   "o": [
+    "Kloroplaster",
+    "Spalteåpninger",
+    "Røtter",
+    "Stivelseskorn"
+   ],
+   "a": 0,
+   "w": "Kloroplastene inneholder klorofyll som fanger lyset."
+  },
+  {
+   "q": "Hvilke to stoffer bruker planten for å lage druesukker?",
+   "o": [
+    "Oksygen og sukker",
+    "Vann og karbondioksid",
+    "Stivelse og lys",
+    "Vann og oksygen"
+   ],
+   "a": 1,
+   "w": "Planten tar opp vann med røttene og karbondioksid fra lufta."
+  },
+  {
+   "q": "Hvorfor er oksygenet fra planter viktig?",
+   "o": [
+    "Det gir bladene farge",
+    "Det blir til stivelse",
+    "Dyr og mennesker bruker det til å puste",
+    "Det hjelper røttene å vokse"
+   ],
+   "a": 2,
+   "w": "Oksygenet slippes ut i lufta og vi puster det inn."
+  },
+  {
+   "q": "Hvordan kan planten lagre druesukker?",
+   "o": [
+    "Som klorofyll",
+    "Som stivelse",
+    "Som vann",
+    "Som karbondioksid"
+   ],
+   "a": 1,
+   "w": "Stivelse lagres blant annet i poteter og røtter."
+  },
+  {
+   "q": "Hvorfor blir bladene gule og røde om høsten?",
+   "o": [
+    "Klorofyllet brytes ned",
+    "De får mer vann",
+    "De lager mer oksygen",
+    "Røttene dør"
+   ],
+   "a": 0,
+   "w": "Når det grønne forsvinner, kommer de andre fargene frem."
+  }
+ ]
+}
