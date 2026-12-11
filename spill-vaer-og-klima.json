@@ -1,0 +1,336 @@
+{
+ "title": "Vær og klima",
+ "grade": "5.–7. trinn",
+ "questions": [
+  {
+   "q": "Hva var været i Norge sommeren 2017, ifølge teksten?",
+   "o": [
+    "Det var veldig tørt og varmt",
+    "Det regnet mye og var vått i bakken",
+    "Det var mange skogbranner",
+    "Det var rekordvarmt over hele landet"
+   ],
+   "a": 1,
+   "w": "Teksten sier at det regnet og regnet sommeren 2017, og at det var så vått at avlinger døde."
+  },
+  {
+   "q": "Hva skjedde i mai 2018?",
+   "o": [
+    "Den våteste mai noensinne",
+    "Den kaldeste mai noensinne",
+    "Den varmeste mai som noen gang er registrert",
+    "En vanlig mai uten spesielle rekorder"
+   ],
+   "a": 2,
+   "w": "Teksten sier at 2018 hadde den varmeste mai som noen gang er registrert."
+  },
+  {
+   "q": "Hvorfor var tørken i 2018 et problem for bøndene?",
+   "o": [
+    "Avlingene deres tørket inn",
+    "Det ble for mye snø",
+    "Dyrene ble syke av regnet",
+    "De fikk ikke solgt maskinene sine"
+   ],
+   "a": 0,
+   "w": "Tørken førte til at avlingene tørket inn, og det kostet bøndene flere milliarder kroner."
+  },
+  {
+   "q": "Hva er uenigheten som omtales i teksten?",
+   "o": [
+    "Om meteorologer bruker satellitter",
+    "Om ekstremvær er tegn på klimaendringer eller naturlige værvariasjoner",
+    "Om det regner mer på Vestlandet enn i Finnmark",
+    "Om sola er viktig for været"
+   ],
+   "a": 1,
+   "w": "Noen mener ekstremværet er et tegn på klimaendringer, andre mener det er naturlige variasjoner."
+  },
+  {
+   "q": "Hva kalles den nederste delen av atmosfæren hvor været holder til?",
+   "o": [
+    "Klimasonen",
+    "Høytrykket",
+    "Troposfæren",
+    "Ekvator"
+   ],
+   "a": 2,
+   "w": "Teksten kaller den nederste delen for værsonen eller troposfæren."
+  },
+  {
+   "q": "Hvorfor kan man oppleve klar himmel i et fly selv om det er overskyet på bakken?",
+   "o": [
+    "Fordi flyet er nær sola",
+    "Fordi skyene og været befinner seg i den nederste delen av atmosfæren",
+    "Fordi det alltid er høytrykk over fly",
+    "Fordi himmelen alltid er blå"
+   ],
+   "a": 1,
+   "w": "Været holder til i troposfæren, så over skyene kan himmelen være klar."
+  },
+  {
+   "q": "Hvilke av disse er faktorer som bestemmer været på et sted?",
+   "o": [
+    "Jordskjelv og tidevann",
+    "Temperatur, lufttrykk, nedbør, skydekke og vind",
+    "Bare temperatur og sol",
+    "Klimasoner og breddegrader"
+   ],
+   "a": 1,
+   "w": "Teksten nevner temperatur, lufttrykk, nedbør, skydekke og vind."
+  },
+  {
+   "q": "Hva skjer med lufta i et område med lavtrykk?",
+   "o": [
+    "Den beveger seg oppover fra bakken",
+    "Den synker ned fra høyt oppe",
+    "Den står helt stille",
+    "Den fryser til is"
+   ],
+   "a": 0,
+   "w": "Ved lavtrykk beveger lufta seg fra jordoverflaten og oppover i troposfæren."
+  },
+  {
+   "q": "Hvorfor dannes skyer og nedbør når luft stiger oppover?",
+   "o": [
+    "Lufta blir varmere og tørrere",
+    "Vinden blåser skyene sammen",
+    "Lufta blir kaldere og vanndampen blir til vanndråper",
+    "Sola lyser opp vannet"
+   ],
+   "a": 2,
+   "w": "Oppe i høyden er det kaldt, og vanndampen kondenserer til vanndråper som danner skyer og nedbør."
+  },
+  {
+   "q": "Hvorfor forsvinner skyene i et område med høytrykk?",
+   "o": [
+    "Lufta synker og blir varmere, slik at vanndråpene blir til usynlig vanndamp",
+    "Lufta stiger og blir kaldere",
+    "Det blåser bort alle skyene med en gang",
+    "Sola smelter skyene til is"
+   ],
+   "a": 0,
+   "w": "Luft som synker blir varmere, og da blir vanndråper til usynlig vanndamp."
+  },
+  {
+   "q": "Hva er det som skaper vind, ifølge teksten?",
+   "o": [
+    "Lufta som beveger seg fra høytrykk mot lavtrykk",
+    "Skyene som flytter seg",
+    "Havstrømmer",
+    "Månen"
+   ],
+   "a": 0,
+   "w": "Lufta presses ut til sidene ved bakken og beveger seg mot lavtrykk, og det skaper vind."
+  },
+  {
+   "q": "Hva forteller klimaet oss?",
+   "o": [
+    "Hvordan været blir i morgen",
+    "Hva slags vær som er typisk for et sted over lang tid",
+    "Hvor mye det regnet i går",
+    "Hvor sterk vinden er akkurat nå"
+   ],
+   "a": 1,
+   "w": "Klimaet er et værmønster som viser hva som er typisk på et sted over et langt tidsrom."
+  },
+  {
+   "q": "Hvorfor bør man ta hensyn til klimaet når man bygger et hus?",
+   "o": [
+    "Fordi været på byggedagen alltid er likt klimaet",
+    "Fordi huset skal passe til det typiske været på stedet, ikke bare været en enkelt dag",
+    "Fordi alle hus skal ha lik isolasjon",
+    "Fordi klimaet bestemmer hvor stort huset kan være"
+   ],
+   "a": 1,
+   "w": "Huset må tilpasses det typiske været over tid, ikke bare været den dagen det bygges."
+  },
+  {
+   "q": "Hva er en klimasone?",
+   "o": [
+    "Et område med en bestemt type klima",
+    "Et område med mye vind",
+    "Et sted der det aldri regner",
+    "En del av troposfæren"
+   ],
+   "a": 0,
+   "w": "Teksten definerer en klimasone som et område med en bestemt type klima."
+  },
+  {
+   "q": "Hvorfor kan vi ikke si at 2017 og 2018 hver for seg beviser klimaendring?",
+   "o": [
+    "Fordi været var normalt de årene",
+    "Fordi meteorologene ikke målte været",
+    "Fordi klima handler om værmønster over lang tid, og vi må se på målinger fra lenge tilbake",
+    "Fordi bare Sverige hadde ekstremvær"
+   ],
+   "a": 2,
+   "w": "Vær gjelder enkeltsituasjoner, mens klima krever data over lang tid for å se endringer."
+  },
+  {
+   "q": "Hva betyr ordet «meteorolog» ifølge teksten?",
+   "o": [
+    "En fagperson som jobber med værvarsling og forsker på vær og klima",
+    "En person som bygger hus tilpasset klimaet",
+    "En bonde som dyrker avlinger",
+    "En forsker som kun studerer skyer"
+   ],
+   "a": 0,
+   "w": "Teksten forklarer at en meteorolog er en fagperson som jobber med værvarsling og forsker på vær og klima."
+  },
+  {
+   "q": "Hva sier ordtaket som teksten nevner?",
+   "o": [
+    "Etter regn kommer sol",
+    "Bak skyene er himmelen alltid blå",
+    "Det er ikke dårlig vær, bare dårlige klær",
+    "Etter tørke kommer flom"
+   ],
+   "a": 1,
+   "w": "Teksten nevner ordtaket «bak skyene er himmelen alltid blå»."
+  },
+  {
+   "q": "Hvorfor stemmer ikke ordtaket helt, ifølge teksten?",
+   "o": [
+    "Himmelen bak skyene er alltid grå",
+    "Himmelen bak skyene er aldri synlig",
+    "Himmelen kan også være rødlig eller mørk, avhengig av tid på dagen",
+    "Himmelen er bare blå om vinteren"
+   ],
+   "a": 2,
+   "w": "Teksten sier at himmelen også kan være rødlig eller mørk, avhengig av når på dagen det er."
+  },
+  {
+   "q": "Hva mener teksten med at man «kler seg etter været» men «tilpasser huset til klimaet»?",
+   "o": [
+    "Været og klimaet er helt det samme",
+    "Man bruker støvler kun når man bygger hus",
+    "Huset må tilpasses det som er typisk over lang tid, mens klærne tilpasses været akkurat nå",
+    "Klær er viktigere enn hus"
+   ],
+   "a": 2,
+   "w": "Været gjelder enkeltdager, klimaet det typiske over lang tid. Derfor tilpasser vi klær til været og hus til klimaet."
+  },
+  {
+   "q": "Hva skjer med luft som stiger oppover i troposfæren?",
+   "o": [
+    "Den blir varmere og tørrere",
+    "Den blir kaldere",
+    "Den blir presset ut til sidene",
+    "Den forsvinner ut i verdensrommet"
+   ],
+   "a": 1,
+   "w": "Teksten sier at luft som er på vei oppover, blir kaldere."
+  },
+  {
+   "q": "Hva skjer med vannet når sola varmer opp jordoverflaten?",
+   "o": [
+    "Alt vannet fryser til is",
+    "Noe av det varme vannet fordamper og stiger opp som damp",
+    "Vannet blir stående urørt",
+    "Vannet synker ned i bakken"
+   ],
+   "a": 1,
+   "w": "Noe av det varme vannet fordamper og stiger opp sammen med lufta."
+  },
+  {
+   "q": "Hva skjer med vanndampen oppe i høyden, der det er mye kaldere?",
+   "o": [
+    "Den kondenserer og blir til vanndråper",
+    "Den blir til sol",
+    "Den blir til vind",
+    "Den blir til varm luft"
+   ],
+   "a": 0,
+   "w": "Oppe i høyden kondenserer vanndampen og blir til vanndråper."
+  },
+  {
+   "q": "Hva skjer med de største vanndråpene, ifølge teksten?",
+   "o": [
+    "De danner skyer",
+    "De blir til vanndamp igjen",
+    "De faller ned som regn eller annen nedbør",
+    "De blir værende i lufta"
+   ],
+   "a": 2,
+   "w": "De minste dråpene danner skyer, mens de største faller ned som regn eller annen nedbør."
+  },
+  {
+   "q": "Hvor kommer lufta fra i et område med høytrykk?",
+   "o": [
+    "Fra bakken",
+    "Fra havet",
+    "Fra høyt oppe i troposfæren",
+    "Fra skyene nær bakken"
+   ],
+   "a": 2,
+   "w": "I høytrykk kommer lufta ovenfra, fra høyt oppe i troposfæren."
+  },
+  {
+   "q": "Hvordan kan man se forskjell på vær og klima, ifølge teksten?",
+   "o": [
+    "Vær er værmønsteret over lang tid, klima er enkeltsituasjoner",
+    "Vær dreier seg om enkeltsituasjoner, klima om værmønsteret over lang tid",
+    "Vær gjelder bare om vinteren, klima bare om sommeren",
+    "Det er ingen forskjell"
+   ],
+   "a": 1,
+   "w": "Vær er enkeltsituasjoner, mens klima er værmønsteret på et sted over lang tid."
+  },
+  {
+   "q": "Hva bestemmer stort sett hva slags vær som er typisk i ulike deler av verden?",
+   "o": [
+    "Havet",
+    "Fjellene",
+    "Sola",
+    "Vinden alene"
+   ],
+   "a": 2,
+   "w": "Teksten sier at det stort sett er sola som bestemmer hva slags klima ulike områder har."
+  },
+  {
+   "q": "Hvorfor er det gode forhold for regnskoger langs ekvator?",
+   "o": [
+    "Fordi det er mye lavtrykksaktivitet og dermed mye regn",
+    "Fordi det er svært lite nedbør",
+    "Fordi det er kaldt der",
+    "Fordi det er høytrykk hele året"
+   ],
+   "a": 0,
+   "w": "Langs ekvator er det mye lavtrykksaktivitet, det regner mye og det gir gode forhold for regnskoger."
+  },
+  {
+   "q": "Hvorfor er det vanskelig å gi en generell beskrivelse av klimaet i hele Norge?",
+   "o": [
+    "Fordi Norge er et langstrakt land som går over mange breddegrader",
+    "Fordi Norge ikke har noe klima",
+    "Fordi det aldri regner i Norge",
+    "Fordi Norge er veldig lite"
+   ],
+   "a": 0,
+   "w": "Norge strekker seg over mange breddegrader, så klimaet varierer, for eksempel mellom indre Finnmark og vestlandskysten."
+  },
+  {
+   "q": "Hva må forskere gjøre for å finne ut om klimaet endrer seg?",
+   "o": [
+    "Se på været i én enkelt sommer",
+    "Studere værdata fra lang tid tilbake",
+    "Spørre bøndene",
+    "Se på værmeldingen for neste uke"
+   ],
+   "a": 1,
+   "w": "Forskere må studere målinger fra lang tid tilbake for å se om nedbør, vind og temperatur endrer seg."
+  },
+  {
+   "q": "Hva sier teksten til slutt at mye tyder på?",
+   "o": [
+    "At været blir mer likt fra år til år",
+    "At ekstreme værvariasjoner vil følge oss i årene som kommer, og at klimaet er i ferd med å endre seg",
+    "At klimaet i Norge ikke kommer til å endre seg",
+    "At tørke og flom aldri vil skje igjen"
+   ],
+   "a": 1,
+   "w": "Teksten avslutter med at mye tyder på at de ekstreme værvariasjonene fortsetter og at klimaet endrer seg."
+  }
+ ]
+}
