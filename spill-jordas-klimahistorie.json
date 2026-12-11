@@ -1,0 +1,336 @@
+{
+ "title": "Jordas klimahistorie",
+ "grade": "8.–10. trinn",
+ "questions": [
+  {
+   "q": "Hva sier teksten er den viktigste naturlige faktoren som påvirker klimaet?",
+   "o": [
+    "Mengden energi jorda får fra sola",
+    "Mengden vulkanutbrudd",
+    "Havstrømmene",
+    "Månens bane"
+   ],
+   "a": 0,
+   "w": "Teksten sier at den viktigste naturlige faktoren nok er hvor mye energi jorda får fra sola, og effekten av solstrålene."
+  },
+  {
+   "q": "Hva er solflekker ifølge teksten?",
+   "o": [
+    "Områder på sola som er varmere enn resten av overflaten",
+    "Områder på sola med lavere temperatur enn resten av overflaten",
+    "Skyer som skjuler sola",
+    "Flekker på jorda som er rammet av sollys"
+   ],
+   "a": 1,
+   "w": "Solflekker er områder på sola med lavere temperatur enn resten av overflaten."
+  },
+  {
+   "q": "Hva betyr det når sola har mange solflekker?",
+   "o": [
+    "At sola er veldig aktiv",
+    "At sola er rolig",
+    "At sola er i ferd med å slukne",
+    "At jorda er nærmere sola"
+   ],
+   "a": 0,
+   "w": "Mange solflekker betyr at sola er veldig aktiv, mens få eller ingen betyr at den er roligere."
+  },
+  {
+   "q": "Hvor lang er syklusen for antall solflekker?",
+   "o": [
+    "Elleve år",
+    "40 000 år",
+    "100 000 år",
+    "11 000 år"
+   ],
+   "a": 0,
+   "w": "Antall solflekker følger en syklus på elleve år."
+  },
+  {
+   "q": "Hva er albedo?",
+   "o": [
+    "Et mål for hvor mye varme en overflate lagrer over tid",
+    "Et mål for hvor mye lys en overflate sender tilbake, eller reflekterer",
+    "Et mål for hvor mye CO2 en overflate tar opp",
+    "Et mål for hvor høyt sola står på himmelen"
+   ],
+   "a": 1,
+   "w": "Albedo er et mål for hvor mye lys en overflate reflekterer."
+  },
+  {
+   "q": "Hvilke overflater reflekterer mest sollys?",
+   "o": [
+    "Hav og asfalt",
+    "Svart jord og hav",
+    "Skyer, hvit snø og is",
+    "Skog og svart jord"
+   ],
+   "a": 2,
+   "w": "Lyse overflater som skyer, hvit snø og is kan reflektere 80–90 prosent av sollyset."
+  },
+  {
+   "q": "Hva skjer med temperaturen på jorda når store deler av jordoverflaten er dekket av snø og is?",
+   "o": [
+    "Den blir høyere fordi snø holder på varmen",
+    "Den blir kaldere fordi mye stråling sendes tilbake til verdensrommet",
+    "Den endrer seg ikke",
+    "Den blir først høyere og så lavere"
+   ],
+   "a": 1,
+   "w": "Når mye av strålingen sendes tilbake til verdensrommet, får jorda et kaldere klima."
+  },
+  {
+   "q": "En overflate har albedo 0,10. Hva betyr det?",
+   "o": [
+    "Den reflekterer 10 prosent av lyset",
+    "Den reflekterer 90 prosent av lyset",
+    "Den reflekterer 1 prosent av lyset",
+    "Den absorberer 10 prosent av lyset og reflekterer resten"
+   ],
+   "a": 0,
+   "w": "Teksten sier at en albedo på 0,10 betyr at overflaten reflekterer 10 prosent av lyset."
+  },
+  {
+   "q": "Hvorfor varmer solstrålene mest når sola står høyt på himmelen?",
+   "o": [
+    "Fordi sola da er nærmere jorda",
+    "Fordi strålene treffer mer vinkelrett, og varmeeffekten per kvadratmeter blir større",
+    "Fordi det da er færre skyer",
+    "Fordi sola da sender ut flere solflekker"
+   ],
+   "a": 1,
+   "w": "Strålene har størst varmeeffekt per kvadratmeter når de treffer vinkelrett. Ved lavere sol spres de."
+  },
+  {
+   "q": "Hvor lang er syklusen for variasjon i jordaksens helning?",
+   "o": [
+    "Ca. 11 år",
+    "Ca. 11 000 år",
+    "Ca. 40 000 år",
+    "Ca. 100 000 år"
+   ],
+   "a": 2,
+   "w": "Helningen varierer mellom 22,5 og 24,5 grader i en syklus på ca. 40 000 år."
+  },
+  {
+   "q": "Hva sier teksten om jordas bane rundt sola?",
+   "o": [
+    "Den er alltid en perfekt sirkel",
+    "Den varierer mellom mer og mindre sirkelrund i perioder på ca. 100 000 år",
+    "Den endrer seg hvert ellevte år",
+    "Den har aldri endret seg"
+   ],
+   "a": 1,
+   "w": "Teksten sier at banen i perioder på ca. 100 000 år er mer eller mindre sirkelrund."
+  },
+  {
+   "q": "Hvorfor har Norge sommer i juli mens Australia har vinter?",
+   "o": [
+    "Fordi jordaksen peker mot sola for Norge, men bort fra sola for Australia",
+    "Fordi Australia er lenger unna sola hele året",
+    "Fordi Norge har flere solflekker",
+    "Fordi Australia har høyere albedo"
+   ],
+   "a": 0,
+   "w": "Om sommeren i Norge i juli peker jordaksen mot sola, mens den peker bort fra sola for Australia, som ligger sør for ekvator."
+  },
+  {
+   "q": "Hva vil skje om ca. 11 000 år på grunn av at jordaksen vingler?",
+   "o": [
+    "Jorda blir dekket av is",
+    "Vi får sommer i januar og vinter i juli i nord",
+    "Sola slutter å ha solflekker",
+    "Det blir sommer hele året i Norge"
+   ],
+   "a": 1,
+   "w": "Vinglingen gjør at jordaksen bytter retning, slik at nord får sommer i januar og vinter i juli."
+  },
+  {
+   "q": "Hva er annerledes med økningen av CO2 i atmosfæren nå, sammenlignet med tidligere?",
+   "o": [
+    "CO2-nivået har aldri endret seg før",
+    "Konsentrasjonen har økt mye på kort tid, særlig etter den industrielle revolusjonen",
+    "CO2-nivået synker raskt",
+    "Endringene har skjedd over millioner av år"
+   ],
+   "a": 1,
+   "w": "Tidligere endringer skjedde gradvis over tusenvis av år, men nå har konsentrasjonen økt mye på kort tid."
+  },
+  {
+   "q": "Hvordan kan mengden menneskeskapt CO2 i atmosfæren reduseres ifølge teksten?",
+   "o": [
+    "Ved å bruke mer kull, olje og gass",
+    "Ved å kutte i bruken av fossile energikilder og satse på fornybar energi",
+    "Ved å øke antall solflekker",
+    "Ved å gjøre jordoverflaten mørkere"
+   ],
+   "a": 1,
+   "w": "Teksten sier at vi kan kutte i bruken av fossile energikilder og heller satse på fornybar energi."
+  },
+  {
+   "q": "Hva mener mange klimaforskere om hastigheten på dagens klimaendringer?",
+   "o": [
+    "De skjer saktere nå enn før",
+    "De skjer mye raskere nå enn før, og de viktigste årsakene er menneskeskapte",
+    "De skjer like raskt som før",
+    "De skyldes kun naturlige faktorer"
+   ],
+   "a": 1,
+   "w": "Teksten sier at mange klimaforskere mener endringene skjer mye raskere nå, og at de viktigste årsakene er menneskeskapte."
+  },
+  {
+   "q": "Hvor store er solflekkene i gjennomsnitt?",
+   "o": [
+    "Like store som Norge",
+    "Like store som månen",
+    "Like store som jordkloden",
+    "Like store som sola"
+   ],
+   "a": 2,
+   "w": "Teksten sier at områdene i gjennomsnitt er like store som jordkloden vår."
+  },
+  {
+   "q": "Hva mener noen forskere om solflekkenes betydning for klimaendringene?",
+   "o": [
+    "At solflekkene ikke har noen betydning",
+    "At vi ikke tenker nok på denne variasjonen når vi forklarer klimaendringene",
+    "At solflekkene er den eneste årsaken til klimaendringene",
+    "At solflekkene bare påvirker månen"
+   ],
+   "a": 1,
+   "w": "Teksten sier at noen forskere mener vi ikke tenker nok på variasjonen i solaktiviteten."
+  },
+  {
+   "q": "Hva reflekterer hav, svart jord og asfalt av sollyset?",
+   "o": [
+    "80–90 prosent",
+    "50–60 prosent",
+    "20–30 prosent",
+    "5–10 prosent"
+   ],
+   "a": 3,
+   "w": "Disse overflatene absorberer det meste av sollyset og reflekterer bare 5–10 prosent."
+  },
+  {
+   "q": "Hva skjer med temperaturen i perioder med mye åpent hav og lite skyer?",
+   "o": [
+    "Temperaturen på jorda blir høyere",
+    "Temperaturen på jorda blir lavere",
+    "Temperaturen forblir uendret",
+    "Det blir flere istider med en gang"
+   ],
+   "a": 0,
+   "w": "Åpent hav absorberer mye varme, så temperaturen blir høyere."
+  },
+  {
+   "q": "Hva kalles det når hvor stor del av jorda som er dekket av lyse eller mørke overflater påvirker klimaet?",
+   "o": [
+    "Solflekkeffekten",
+    "Drivhuseffekten",
+    "Albedoeffekten",
+    "Vinglingseffekten"
+   ],
+   "a": 2,
+   "w": "Teksten kaller dette albedoeffekten."
+  },
+  {
+   "q": "Hvorfor har solstrålene mindre varmeeffekt per kvadratmeter ved lav sol?",
+   "o": [
+    "Solstrålene blir spredt ved spiss vinkel",
+    "Sola sender ut mindre energi om vinteren",
+    "Jorda er lenger unna sola",
+    "Skyene reflekterer alt sollyset"
+   ],
+   "a": 0,
+   "w": "Ved spissere vinkel spres solstrålene, og varmeeffekten per kvadratmeter reduseres."
+  },
+  {
+   "q": "Hva er jordaksens helning i dag?",
+   "o": [
+    "22,5 grader",
+    "23,4 grader",
+    "24,5 grader",
+    "40 grader"
+   ],
+   "a": 1,
+   "w": "Teksten oppgir at helningen i dag er 23,4 grader."
+  },
+  {
+   "q": "Hvilke grenser varierer jordaksens helning mellom?",
+   "o": [
+    "20 og 30 grader",
+    "22,5 og 24,5 grader",
+    "23,4 og 40 grader",
+    "0 og 23,4 grader"
+   ],
+   "a": 1,
+   "w": "Helningen varierer mellom 22,5 og 24,5 grader."
+  },
+  {
+   "q": "Hvorfor kan sola gi mer energi til jorda ifølge teksten om jordas bane?",
+   "o": [
+    "Fordi sola blir større",
+    "Fordi jorda roterer raskere",
+    "Fordi jordas bane er på vei mot å bli mer lik en sirkel",
+    "Fordi jordbanen blir mer lik en ellipse"
+   ],
+   "a": 2,
+   "w": "Banen er på vei mot å bli mer sirkelrund, og da kan sola gi mer energi."
+  },
+  {
+   "q": "Hvor lang er perioden der jordas bane rundt sola er mer eller mindre sirkelrund?",
+   "o": [
+    "Ca. 11 år",
+    "Ca. 11 000 år",
+    "Ca. 40 000 år",
+    "Ca. 100 000 år"
+   ],
+   "a": 3,
+   "w": "Teksten nevner perioder på ca. 100 000 år."
+  },
+  {
+   "q": "Hva er årsaken til at jordaksen sakte bytter retning?",
+   "o": [
+    "At jordaksen vingler som en snurrebass",
+    "At sola endrer posisjon",
+    "At det blir flere solflekker",
+    "At CO2-nivået øker"
+   ],
+   "a": 0,
+   "w": "Jordaksen vingler som en snurrebass og bytter dermed retning sakte, men sikkert."
+  },
+  {
+   "q": "Hva er den viktigste drivhusgassen når man ser bort fra vanndamp?",
+   "o": [
+    "Oksygen",
+    "Nitrogen",
+    "Karbondioksid (CO2)",
+    "Metan"
+   ],
+   "a": 2,
+   "w": "Teksten sier at CO2 er den viktigste drivhusgassen når vi ser bort fra vanndamp."
+  },
+  {
+   "q": "Hvor mye har mengden CO2 i atmosfæren økt fra 1750 til 2022 ifølge NOAA?",
+   "o": [
+    "Rundt 5 prosent",
+    "Rundt 10 prosent",
+    "Rundt 25 prosent",
+    "Rundt 50 prosent"
+   ],
+   "a": 3,
+   "w": "Økningen fra 0,028 til 0,042 prosent er rundt 50 prosent over de siste 250 årene."
+  },
+  {
+   "q": "Hva er fornybar energi ifølge teksten?",
+   "o": [
+    "Energi fra kull, olje og gass",
+    "Energi fra en kilde som ikke blir brukt opp",
+    "Energi som bare kommer fra sola",
+    "Energi som slipper ut mye CO2"
+   ],
+   "a": 1,
+   "w": "Fornybar energi kommer fra en kilde som ikke brukes opp, for eksempel fosser, vind og sol."
+  }
+ ]
+}
